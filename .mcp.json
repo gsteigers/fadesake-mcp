@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fadesake": {
+      "type": "http",
+      "url": "https://fadesake.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.fadesake/fadesake-mcp",
+  "title": "Fadesake Builder Intelligence MCP",
+  "description": "Discover evidence-backed product opportunities, cross-feed Supply x Demand breakthroughs, 45 SPDX-verified building blocks, and 13-section Build Briefs from live public data.",
+  "version": "2.0.0",
+  "websiteUrl": "https://fadesake.com/developers",
+  "repository": {
+    "url": "https://github.com/gsteigers/fadesake-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://fadesake.com/mcp"
+    }
+  ]
+}
