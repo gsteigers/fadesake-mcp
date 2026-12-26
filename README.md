@@ -1,18 +1,18 @@
 # Fadesake MCP Server & Agent Skill
 
 [![MCP Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP%202025--03--26-blue)](https://fadesake.com/developers)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-15%20Free-brightgreen)](https://fadesake.com/mcp)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-19-brightgreen)](https://fadesake.com/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-Connect **Claude Code**, **Codex CLI**, **Cursor**, **Antigravity**, or any MCP-compatible AI coding agent directly to [**Fadesake**](https://fadesake.com) — a free, zero-login discovery and opportunity intelligence platform backed by live public data (GitHub feature requests, openFDA recalls, ClinicalTrials.gov, USASpending NAICS shifts, municipal permits, US Treasury rates, arXiv + code, Hugging Face, Wikimedia, and GDELT).
+Deciding whether to spend a weekend building a tool? Ask your coding assistant to find requests from people who need it, check what existing tools cover, and suggest a small test before you commit. [Fadesake](https://fadesake.com) brings public sources into Claude Code, Codex CLI, Cursor, Antigravity and other MCP clients.
 
-Instead of asking an LLM to brainstorm generic startup ideas from pre-trained weights, your coding agent queries observed public signals, verifies SPDX licenses and technical limits across 45 curated building blocks, stress-tests assumptions, and generates customized 13-section Build Briefs & starter kits.
+The [hosted MCP server](https://fadesake.com/mcp) offers **19 tools**. You can use **16 without signing in**. The **3 workspace tools** require sign-in. This repository contains connection settings and a portable Agent Skill.
 
 ---
 
-## Quick Start (Zero API Key Required)
+## Quick start
 
-Remote Streamable HTTP endpoint: **`https://fadesake.com/mcp`**
+Use the Streamable HTTP endpoint **`https://fadesake.com/mcp`**. You can try the public tools without an API key.
 
 ### Claude Code
 ```bash
@@ -50,32 +50,43 @@ curl -fsSL https://fadesake.com/fadesake-skill.md
 
 ---
 
-## What Your Agent Gets
+## What your agent can do
 
-### Builder Intelligence Tools (6)
-
-| Tool | What it does |
-| --- | --- |
-| `list_breakthrough_connections` | Surfaces deterministic **Supply × Demand breakthroughs** pairing newly observed capabilities (Hugging Face models, arXiv preprints with code, emerging repos, lab updates) with live demand signals (GitHub requests, openFDA, ClinicalTrials, USASpending, permits, Treasury). Strictly separates observed signals from hypotheses. |
-| `discover_opportunities` | Searches 21 Opportunity Briefs, 8 non-devtools Vertical Opportunities (Healthcare, Finance, Climate, Legal, Media) hydrated with live public API data, 12 Tech Combinations, and 9 live GitHub Demand Workflows. |
-| `inspect_building_blocks` | Queries 45 verified open-source repos, local AI models, free public APIs, datasets, and tools with **SPDX licenses**, commercial-safety flags, cost ceilings, known limitations, and daily GitHub telemetry. |
-| `generate_build_brief` | Generates a customized 13-section Build Brief in `json`, `markdown`, `prd`, `agent` (Claude Code/Codex), `cursor`, or `lovable` format tailored to experience, budget, available time, and target runtime. |
-| `list_builder_showcases` | Inspects reviewed community builds, tech stacks, validation results, and lessons learned. |
-| `draft_showcase_link` | Maps local repo dependencies to canonical Fadesake `/stack` slugs and generates a pre-filled, human-reviewable `https://fadesake.com/showcase?submit=1&...` URL (never auto-publishes without human confirmation). |
-
-### Attention Physics & Primary-Source Verification Tools (9)
+### Research and planning (7 public tools)
 
 | Tool | What it does |
 | --- | --- |
-| `resolve_topic` | Resolves free-text queries to canonical Wikidata QIDs and English Wikipedia articles. |
-| `get_attention_brief` | Returns a deterministic Method v2.0.0 dossier (0–100 peak score, peak date, post-peak half-life in days, verdict, and Markdown/APA/BibTeX citations). |
-| `list_trending_surges` | Live surging topics on English Wikipedia with 5-day surge velocity multiples and beat tags. |
-| `get_investigative_radar` | Sub-hour Wikipedia editor swarms and abandoned Memory Hole shockwaves. |
-| `compare_topics` | Head-to-head attention comparison across 2–4 Wikidata QIDs (by date or peak-aligned decay). |
-| `list_domain_divergences` | Sampled changes in federal obligations, Treasury rates, clinical trials, papers without linked code, and archived repos. |
-| `get_claim_ledger` | Prospective claim & outcome ledger (+7/+30/+90d checkpoints and official revision pickup audits). |
-| `get_source_alpha` | 7-day outlet lead-time and revision-coverage leaderboard. |
-| `evaluate_living_memo` | Verifies whether a staked `#memo=...` decision threshold has tripped against current primary-source readings. |
+| `list_breakthrough_connections` | Pairs new capabilities from GitHub, Hugging Face and arXiv with signs of demand such as feature requests, recalls and public contracts. Separates observations from ideas to test. |
+| `discover_opportunities` | Searches 21 briefs, 8 ideas for work outside software, 12 tool combinations and 34 workflows. Includes open GitHub request counts where available. |
+| `inspect_building_blocks` | Looks up 45 building blocks, including libraries, models, APIs and datasets. Check SPDX licenses, cost, limitations and GitHub activity. |
+| `audit_project_stack` | Checks a dependency list or the text of a `package.json` or `pyproject.toml` against the catalog for license terms, advisories, archived projects and OpenSSF Scorecard ratings. Packages outside the catalog are marked as unchecked. |
+| `generate_build_brief` | Builds a 13-section plan around your budget, experience and time. Choose `json`, `markdown`, `prd`, `agent`, `cursor` or `lovable`. |
+| `list_builder_showcases` | Shows reviewed projects, what their builders tried and what they learned. |
+| `draft_showcase_link` | Prepares a prefilled showcase link for you to review. You decide whether to publish. |
+
+### Attention and sources (9 public tools)
+
+| Tool | What it does |
+| --- | --- |
+| `resolve_topic` | Finds a Wikidata QID and an English Wikipedia article for a topic. |
+| `get_attention_brief` | Shows when attention peaked, the score on a 0–100 scale and how long it took to fall by half. Includes Method v2.0.1 results and Markdown, APA and BibTeX citations. |
+| `list_trending_surges` | Ranks widely read English Wikipedia articles by their biggest rise in views over five days. |
+| `get_investigative_radar` | Flags bursts of Wikipedia edits and sudden shifts in attention for closer review. |
+| `compare_topics` | Compares two to four topics on the same 0–100 scale by calendar date or relative to each peak. |
+| `list_domain_divergences` | Finds changes and gaps in sampled data such as federal spending, Treasury rates, building permits and clinical trials. |
+| `get_claim_ledger` | Compares claims with readings 7, 30 and 90 days later. A missing reading leaves the claim unresolved. |
+| `get_source_alpha` | Compares publication times for stories covered by at least three outlets and counts headlines about payroll revisions. |
+| `evaluate_living_memo` | Checks whether current readings meet the decision threshold in a saved memo. |
+
+### Personal workspace (3 tools that require sign-in)
+
+Sign in through your MCP client or supply a workspace access token in the `X-Workspace-Token` header.
+
+| Tool | Access | What it does |
+| --- | --- | --- |
+| `get_my_briefing` | `workspace:read` | Summarizes changes in topics you follow, related ideas and active event subscriptions. |
+| `check_my_watchlist` | `workspace:read` | Lists your saved topics, ideas, building blocks, alerts and webhook subscriptions. |
+| `save_to_watchlist` | `workspace:write` | Saves a topic, idea or building block. Saving the same item replaces it. At capacity (50 topics or 100 other items), saving a new item removes an existing one to make room. |
 
 ### Native MCP Prompts (4)
 
